@@ -102,8 +102,8 @@ seule série d'arrivées isolée en 9 runs (`p3_base`, graine 3, à 140 k et 160
 Le plan « une graine par machine » confond la machine et la graine : la phase 3a seule ne permet pas de dire
 si ces échecs viennent des graines ou des machines. Plusieurs indices désignent la machine. Le LIDAR est
 calculé à partir de l'image de la fenêtre du jeu, qui dépend de la résolution et du rendu. Le PC 3
-dépasse souvent le pas de temps de 0,05 s (jusqu'à 0,2 s). Le PC d'2 joue environ deux fois plus
-d'épisodes que celui 1 pour le même nombre de pas, donc des épisodes beaucoup plus courts. La phase 3b
+dépasse souvent le pas de temps de 0,05 s (jusqu'à 0,2 s). Le PC 2 joue environ deux fois plus
+d'épisodes que le PC 1 pour le même nombre de pas, donc des épisodes beaucoup plus courts. La phase 3b
 lève le doute ; tous les runs suivants ont tourné sur le PC 1.
 
 ### Phase 3b : `p3_base` sur de nouvelles graines (PC 1)
@@ -142,8 +142,7 @@ vite. `sac_trackmania_p3_time` reprend `p3_base` et retire 0,01 à chaque pas (`
 | 23/11 | 1 | `sac_trackmania_p3_time_seed6` | PC 1 | 2 058 | 2 059 (120 k) | 2/3, 3/3, 3/3 | Première arrivée à 40 k ; remplit le critère. |
 
 Les 3 graines arrivent dès 40 k pas, contre 40 à 80 k sans pénalité. La stabilité ne change pas : 59 %
-d'arrivées aux 3 dernières évaluations, contre 56 % pour `p3_base` sur les mêmes graines. Aucun signe de
-crash volontaire : les épisodes ratés s'arrêtent loin dans le parcours.
+d'arrivées aux 3 dernières évaluations, contre 56 % pour `p3_base` sur les mêmes graines.
 
 ## Évaluation finale (24/11, PC 1)
 
@@ -166,8 +165,9 @@ Le temps moyen et l'écart-type ne portent que sur les tours terminés. La premi
 été refaite : son premier épisode était resté à 0 m pendant qu'on cliquait dans la fenêtre du jeu. La seconde
 donne aussi 8/10, avec deux vraies sorties de piste vers 1 668 m.
 
-- Tous les agents terminent le tour, et 6 sur 7 vont plus vite que le PID en moyenne. Le meilleur,
-  `p3_time` graine 4, boucle 10 tours sur 10 en 61,4 s en moyenne : deux fois plus vite que le PID.
+- Tous les agents terminent le tour, et les 7 vont plus vite que le PID en moyenne (la graine 0 de
+  `p3_base` de peu : 115,1 s contre 117,0 s). Le meilleur,
+  `p3_time` graine 4, boucle 10 tours sur 10 en 61,4 s en moyenne : presque deux fois plus vite que le PID.
 - `p3_base` termine 35 épisodes sur 40, `p3_time` 25 sur 30 (la graine 5 n'en termine que 5).
 - Sans pénalité, le temps dépend fortement de la graine (69 à 115 s). Avec pénalité, le gain n'est pas
   systématique : 92,6 → 61,4 s sur la graine 4, 90,1 → 74,1 s sur la graine 5, mais 69,4 → 97,2 s sur la

@@ -5,7 +5,7 @@ partir d'observations LIDAR. [TMRL](https://github.com/trackmania-rl/tmrl) n'est
 interface Gymnasium avec le jeu.
 
 **Où on en est :** sur la piste `tmrl-test` (2 059 m), SAC termine le parcours alors que PPO ne le termine
-jamais. Après réglage (phase 3), les 7 agents SAC évalués terminent le tour, 6 sur 7 plus vite que
+jamais. Après réglage (phase 3), les 7 agents SAC évalués terminent le tour, tous plus vite en moyenne que
 l'heuristique PID (117 s). Le meilleur, entraîné avec une pénalité de temps, termine 10 tours sur 10 en
 61 s en moyenne. Sur une piste qu'ils n'ont jamais vue, 6 agents sur 7 terminent encore le tour, tous plus
 vite que le PID. SAC reste instable d'une graine à l'autre, et les résultats dépendent de la machine

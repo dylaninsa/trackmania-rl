@@ -84,8 +84,8 @@ que sur les tours terminés. Les CSV sont dans `experiments/final_eval/`.
 | `p3_base` graines 0 / 4 / 5 / 6 | 8 / 9 / 10 / 8 | 115,1 / 92,6 / 90,1 / 69,4 | 108,8 / 90,8 / 85,8 / 67,5 |
 | `p3_time` graines 4 / 5 / 6 | 10 / 5 / 10 | 61,4 / 74,1 / 97,2 | 57,9 / 69,1 / 93,8 |
 
-- Tous les agents terminent le tour, et 6 sur 7 vont plus vite que le PID en moyenne. Le meilleur
-  (`p3_time`, graine 4) termine 10 tours sur 10, deux fois plus vite que le PID.
+- Tous les agents terminent le tour, et les 7 vont plus vite que le PID en moyenne. Le meilleur
+  (`p3_time`, graine 4) termine 10 tours sur 10, presque deux fois plus vite que le PID.
 - `p3_base` termine 35 épisodes sur 40, et `p3_time` 25 sur 30.
 - L'effet de la pénalité de temps n'est pas systématique. Graine par graine, le tour passe de 92,6 à 61,4 s
   et de 90,1 à 74,1 s, mais de 69,4 à 97,2 s sur la graine 6. Trois graines ne suffisent pas à conclure.
