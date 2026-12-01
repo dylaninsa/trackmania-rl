@@ -1,0 +1,17 @@
+Manette virtuelle lente à s'installer, attente (n° 1)
+Manette virtuelle connectée
+C:\Users\synxr\OneDrive\Documents\INSA\ETS\Cours\MTI881\Projet\trackmania-rl\.venv\Lib\site-packages\rtgym\envs\real_time_env.py:261: UserWarning: Time-step timed out. Elapsed since last time-step: 0.05921529675833881
+  warnings.warn(f"Time-step timed out. Elapsed since last time-step: {now - self.__t_end}")
+Pas   20129, épisode   132 : mean_return -0.80, std_return 0.00, mean_distance_m 0.00, finish_rate 0.00
+Pas   40754, épisode   179 : mean_return 288.40, std_return 0.12, mean_distance_m 2053.10, finish_rate 1.00
+Pas   61836, épisode   195 : mean_return 138.14, std_return 112.73, mean_distance_m 1174.53, finish_rate 0.33
+Pas   80788, épisode   214 : mean_return 78.13, std_return 57.92, mean_distance_m 862.77, finish_rate 0.00
+Pas  101218, épisode   231 : mean_return 287.75, std_return 0.08, mean_distance_m 2056.63, finish_rate 1.00
+Pas  120078, épisode   264 : mean_return 147.27, std_return 100.96, mean_distance_m 1235.80, finish_rate 0.33
+Pas  140847, épisode   300 : mean_return 215.99, std_return 99.65, mean_distance_m 1647.13, finish_rate 0.67
+Pas  161040, épisode   322 : mean_return 218.96, std_return 100.76, mean_distance_m 1644.83, finish_rate 0.67
+Pas  180134, épisode   338 : mean_return 191.24, std_return 72.30, mean_distance_m 1692.97, finish_rate 0.33
+C:\Users\synxr\OneDrive\Documents\INSA\ETS\Cours\MTI881\Projet\trackmania-rl\.venv\Lib\site-packages\rtgym\envs\real_time_env.py:261: UserWarning: Time-step timed out. Elapsed since last time-step: 1.5063742896309122
+  warnings.warn(f"Time-step timed out. Elapsed since last time-step: {now - self.__t_end}")
+Pas  200000, épisode   353 : mean_return 149.58, std_return 101.05, mean_distance_m 1243.77, finish_rate 0.33
+Évaluations dans results\sac_trackmania_p3_time_seed0.csv, agents dans checkpoints\sac_trackmania_p3_time_seed0.pt et checkpoints\sac_trackmania_p3_time_seed0_best.pt

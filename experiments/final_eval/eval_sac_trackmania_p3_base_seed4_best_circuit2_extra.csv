@@ -1,0 +1,3 @@
+policy,seed,episode,return,steps,distance_m,progress,finished,finish_time_s
+sac,,1,333.50999983400106,2185,2335.1,0.9978206990855483,True,109.25
+sac,,2,333.5300008133054,2018,2335.3,0.9979061618665072,True,100.9

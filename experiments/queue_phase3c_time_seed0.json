@@ -1,0 +1,7 @@
+[
+  {
+    "algo": "sac",
+    "config": "configs/sac_trackmania_p3_time.json",
+    "seed": 0
+  }
+]

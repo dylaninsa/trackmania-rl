@@ -90,9 +90,9 @@ nuit.
 | 21/11 | 2 | `sac_trackmania_p3_base_seed2` | PC 2 | 341 | 343 (160 k) | 0, 0, 0 | Jamais d'arrivée ; 1 294 épisodes. |
 | 21/11 | 2 | `sac_trackmania_p3_lr1e4_seed2` | PC 2 | 95 | 786 (160 k) | 0, 0, 0 | Jamais d'arrivée. |
 | 21/11 | 2 | `sac_trackmania_p3_gamma995_seed2` | PC 2 | 584 | 822 (160 k) | 0, 0, 0 | Jamais d'arrivée. |
-| 19/11 | 3 | `sac_trackmania_p3_base_seed3` | PC 3 | 88 | 1 645 (140 k) | 1/3, 0/3, 0/3 | 2/3 arrivées à 140 k, puis s'effondre. 194 dépassements du pas de temps. |
-| 20/11 | 3 | `sac_trackmania_p3_lr1e4_seed3` | PC 3 | 1 391 | 1 391 (200 k) | 0, 0, 0 | Jamais d'arrivée ; 150 dépassements du pas de temps. |
-| 20/11 | 3 | `sac_trackmania_p3_gamma995_seed3` | PC 3 | 104 | 348 (180 k) | 0, 0, 0 | Jamais d'arrivée ; 362 dépassements du pas de temps. |
+| 19/11 | 3 | `sac_trackmania_p3_base_seed3` | PC 3 | 88 | 1 645 (140 k) | 1/3, 0/3, 0/3 | 2/3 arrivées à 140 k, puis s'effondre. 97 dépassements du pas de temps. |
+| 20/11 | 3 | `sac_trackmania_p3_lr1e4_seed3` | PC 3 | 1 391 | 1 391 (200 k) | 0, 0, 0 | Jamais d'arrivée ; 75 dépassements du pas de temps. |
+| 20/11 | 3 | `sac_trackmania_p3_gamma995_seed3` | PC 3 | 104 | 348 (180 k) | 0, 0, 0 | Jamais d'arrivée ; 181 dépassements du pas de temps. |
 
 **Bilan de la phase 3a.** Sur le PC 1, `p3_base` remplit le critère ; `p3_lr1e4` et `p3_gamma995`
 arrivent mais restent instables. Sur les deux autres machines, aucune configuration n'apprend vraiment : une
@@ -132,19 +132,22 @@ L'instabilité est réduite, pas éliminée. `p3_base` devient la configuration 
 
 La récompense de base rapporte environ 306 par tour quel que soit le temps : rien ne pousse la voiture à aller
 vite. `sac_trackmania_p3_time` reprend `p3_base` et retire 0,01 à chaque pas (`"reward": {"time_penalty":
-0.01}`, voir `docs/environnement.md`). Mêmes graines que la phase 3b, pour comparer graine par graine. File :
-`experiments/queue_phase3c_time.json`.
+0.01}`, voir `docs/environnement.md`). Mêmes graines que `p3_base` sur le PC 1 (0, 4, 5 et 6), pour comparer
+graine par graine. Files : `experiments/queue_phase3c_time.json`, puis `queue_phase3c_time_seed0.json` (la
+graine 0, ajoutée après coup pour avoir le même nombre de graines avec et sans pénalité).
 
 | Date | Membre | Run | Machine | Dernière éval. (m) | Meilleure éval. (m) | Arrivées aux 3 dernières éval. | Remarque |
 |------|--------|-----|---------|--------------------|---------------------|--------------------------------|----------|
-| 22/11 | 1 | `sac_trackmania_p3_time_seed4` | PC 1 | 2 057 | 2 059 (140 k) | 1/3, 2/3, 3/3 | Première arrivée à 40 k. 78 dépassements du pas de temps. |
+| 22/11 | 1 | `sac_trackmania_p3_time_seed4` | PC 1 | 2 057 | 2 059 (140 k) | 1/3, 2/3, 3/3 | Première arrivée à 40 k. 39 dépassements du pas de temps. |
 | 23/11 | 1 | `sac_trackmania_p3_time_seed5` | PC 1 | 1 511 | 2 058 (80 k) | 1/3, 0/3, 1/3 | Première arrivée à 40 k, s'effondre en fin de run. |
 | 23/11 | 1 | `sac_trackmania_p3_time_seed6` | PC 1 | 2 058 | 2 059 (120 k) | 2/3, 3/3, 3/3 | Première arrivée à 40 k ; remplit le critère. |
+| 30/11 | 1 | `sac_trackmania_p3_time_seed0` | PC 1 | 1 244 | 2 057 (100 k) | 2/3, 1/3, 1/3 | 3/3 à 40 k et à 100 k, puis oscille. |
 
-Les 3 graines arrivent dès 40 k pas, contre 40 à 80 k sans pénalité. La stabilité ne change pas : 59 %
-d'arrivées aux 3 dernières évaluations, contre 56 % pour `p3_base` sur les mêmes graines.
+Les 4 graines arrivent dès 40 k pas, contre 40 à 80 k sans pénalité. La stabilité ne s'améliore pas : 56 %
+d'arrivées aux 3 dernières évaluations, contre 67 % pour `p3_base` sur les mêmes graines. Une seule graine sur
+4 remplit le critère, la 6, comme une seule sans pénalité, la 0.
 
-## Évaluation finale (24/11, PC 1)
+## Évaluation finale (24/11, et 01/12 pour `p3_time` graine 0, PC 1)
 
 Le checkpoint `_best.pt` de chaque run est évalué sur 10 épisodes avec `scripts/evaluate.py`, à côté du PID.
 `evaluate.py` n'applique pas la pénalité de temps : on compare la distance, les arrivées et le temps au tour.
@@ -157,6 +160,7 @@ Les CSV sont dans `experiments/final_eval/`.
 | `p3_base` graine 4 | 9/10 | 92,6 | 1,2 | 90,8 |
 | `p3_base` graine 5 | 10/10 | 90,1 | 2,3 | 85,8 |
 | `p3_base` graine 6 | 8/10 | 69,4 | 1,1 | 67,5 |
+| `p3_time` graine 0 | 10/10 | 89,7 | 1,6 | 86,0 |
 | `p3_time` graine 4 | 10/10 | 61,4 | 2,8 | 57,9 |
 | `p3_time` graine 5 | 5/10 | 74,1 | 2,8 | 69,1 |
 | `p3_time` graine 6 | 10/10 | 97,2 | 2,2 | 93,8 |
@@ -165,20 +169,21 @@ Le temps moyen et l'écart-type ne portent que sur les tours terminés. La premi
 été refaite : son premier épisode était resté à 0 m pendant qu'on cliquait dans la fenêtre du jeu. La seconde
 donne aussi 8/10, avec deux vraies sorties de piste vers 1 668 m.
 
-- Tous les agents terminent le tour, et les 7 vont plus vite que le PID en moyenne (la graine 0 de
-  `p3_base` de peu : 115,1 s contre 117,0 s). Le meilleur,
-  `p3_time` graine 4, boucle 10 tours sur 10 en 61,4 s en moyenne : presque deux fois plus vite que le PID.
-- `p3_base` termine 35 épisodes sur 40, `p3_time` 25 sur 30 (la graine 5 n'en termine que 5).
+- Tous les agents terminent le tour, et les 8 vont plus vite que le PID en moyenne (la graine 0 de
+  `p3_base` de peu : 115,1 s contre 117,0 s). Le meilleur, `p3_time` graine 4, boucle
+  10 tours sur 10 en 61,4 s en moyenne : presque deux fois plus vite que le PID.
+- `p3_base` et `p3_time` terminent chacun 35 épisodes sur 40 (la graine 5 de `p3_time` n'en termine que 5).
 - Sans pénalité, le temps dépend fortement de la graine (69 à 115 s). Avec pénalité, le gain n'est pas
-  systématique : 92,6 → 61,4 s sur la graine 4, 90,1 → 74,1 s sur la graine 5, mais 69,4 → 97,2 s sur la
-  graine 6. Trois graines ne suffisent pas à conclure que la pénalité accélère l'agent en général.
+  systématique : 115,1 → 89,7 s sur la graine 0, 92,6 → 61,4 s sur la graine 4, 90,1 → 74,1 s sur la graine 5,
+  mais 69,4 → 97,2 s sur la graine 6. Quatre graines ne suffisent pas à conclure que la pénalité accélère
+  l'agent en général.
 - La graine 6 s'explique par le choix du checkpoint. `_best.pt` est choisi sur la distance moyenne, qui vaut
   environ 2 059 m pour tout agent qui boucle le tour : le checkpoint retenu est celui de 120 k pas, dont le
   retour (286) correspond à un tour d'environ 98 s. Celui de 180 k (retour 292, environ 70 s) a fini à
   quelques centimètres de moins. Quand la récompense intègre la vitesse, il faudrait choisir le checkpoint sur
   le retour. Ce critère n'a pas été changé après coup, pour ne pas adapter le protocole aux résultats.
 
-## Généralisation : `circuit2` (25/11, PC 1)
+## Généralisation : `circuit2` (25/11 et 01/12, PC 1)
 
 `circuit2` est une piste créée par le groupe avec les mêmes blocs plats que `tmrl-test`, mais un autre tracé
 de 2 340 m. Aucun agent ne l'a vue à l'entraînement. Les mêmes checkpoints `_best.pt` y sont évalués, avec
@@ -187,30 +192,40 @@ de 2 340 m. Aucun agent ne l'a vue à l'entraînement. Les mêmes checkpoints `_
 La trajectoire enregistrée commençait par une tentative ratée, suivie d'un restart que TMRL avait relié au
 départ par une ligne droite de 425 m. Elle a été coupée au point de départ réel (point 5 712).
 
-Sur les 8 évaluations, PID compris, le premier épisode s'arrête au 80ᵉ pas à 0 m, sauf pour `p3_base`
+Le 25/11, sur les 8 évaluations, PID compris, le premier épisode s'arrête au 80ᵉ pas à 0 m, sauf pour `p3_base`
 graine 0 : la voiture ne démarre pas (70 pas de grâce plus 10 sans progression). C'est un problème de
 lancement, pas de politique, puisque le PID est touché aussi. **L'épisode 1 est écarté de toutes les
-évaluations, y compris celle où il a réussi** : chaque agent est évalué sur les épisodes 2 à 10.
+évaluations, y compris celles où il a réussi**, ce qui laisse 9 épisodes par agent.
+
+Le 01/12, chaque évaluation est complétée pour arriver à 10 épisodes : 2 épisodes de plus, dont le premier est
+écarté par la même règle. Cette règle a été fixée avant de lancer, et le second épisode est gardé quel que soit
+son résultat. `p3_time` graine 0, entraînée après coup, joue 11 épisodes d'affilée, dont le premier est écarté.
+Les compléments sont dans les CSV `*_circuit2_extra.csv` de `experiments/final_eval/`. Un premier lancement, sur
+la mauvaise piste, s'est arrêté au premier pas de chaque épisode : il n'est pas compté.
 
 | Agent | Arrivées | Temps moyen (s) | Écart-type (s) | Meilleur temps (s) | Sorties de piste (m) |
 |-------|----------|-----------------|----------------|--------------------|----------------------|
-| PID | 9/9 | 135,7 | 0,4 | 135,1 | — |
-| `p3_base` graine 0 | 9/9 | 127,2 | 4,1 | 119,3 | — |
-| `p3_base` graine 4 | 7/9 | 103,7 | 1,1 | 102,2 | 457, 1 050 |
-| `p3_base` graine 5 | 9/9 | 98,8 | 1,2 | 97,2 | — |
-| `p3_base` graine 6 | 1/9 | 92,2 | — | 92,2 | 488 à 489 (×2), 635 à 636 (×2), 1 036 à 1 038 (×4) |
-| `p3_time` graine 4 | 7/9 | 68,5 | 1,4 | 66,9 | 1 954, 2 012 |
-| `p3_time` graine 5 | 9/9 | 91,5 | 2,6 | 85,9 | — |
-| `p3_time` graine 6 | 9/9 | 113,4 | 1,1 | 111,0 | — |
+| PID | 10/10 | 135,7 | 0,4 | 135,1 | — |
+| `p3_base` graine 0 | 10/10 | 126,6 | 4,3 | 119,3 | — |
+| `p3_base` graine 4 | 8/10 | 103,4 | 1,4 | 100,9 | 457, 1 050 |
+| `p3_base` graine 5 | 10/10 | 98,8 | 1,2 | 97,2 | — |
+| `p3_base` graine 6 | 1/10 | 92,2 | — | 92,2 | 488 à 489 (×2), 635 à 636 (×2), 1 036 à 1 045 (×5) |
+| `p3_time` graine 0 | 7/10 | 100,7 | 2,5 | 98,6 | 1 032, 1 038, 2 010 |
+| `p3_time` graine 4 | 8/10 | 69,2 | 2,4 | 66,9 | 1 954, 2 012 |
+| `p3_time` graine 5 | 10/10 | 91,9 | 2,7 | 85,9 | — |
+| `p3_time` graine 6 | 10/10 | 114,5 | 3,4 | 111,0 | — |
 
-- 6 agents sur 7 bouclent un tracé qu'ils n'ont jamais vu, presque à chaque essai, et tous les agents qui
-  arrivent vont plus vite que le PID. Ils ont appris une conduite réactive, pas le tracé de `tmrl-test`.
-- `p3_time` graine 4 reste le plus rapide (68,5 s, deux fois plus vite que le PID), et ses deux échecs
+- 7 agents sur 8 terminent au moins 7 tours sur 10 d'un tracé qu'ils n'ont jamais vu, et tous les tours terminés
+  sont plus rapides que la moyenne du PID. Ils ont appris une conduite réactive, pas le tracé de `tmrl-test`.
+- `p3_time` graine 4 reste le plus rapide (69,2 s, presque deux fois plus vite que le PID), et ses deux échecs
   surviennent tard, vers 2 000 m.
 - `p3_base` graine 6, le plus rapide sans pénalité sur `tmrl-test`, ne termine qu'une fois et sort toujours
   aux trois mêmes endroits. Une hypothèse, non vérifiée : une conduite agressive, réglée finement pour
   `tmrl-test`, qui ne supporte pas d'autres enchaînements de virages.
-- `p3_time` graine 5 fait l'inverse : 5/10 sur `tmrl-test`, 9/9 ici. La fiabilité d'un agent change d'une
+- `p3_time` graine 5 fait l'inverse : 5/10 sur `tmrl-test`, 10/10 ici. La fiabilité d'un agent change d'une
   piste à l'autre.
+- Les épisodes ajoutés le 01/12 confirment les résultats du 25/11, mais le temps de certains agents change d'une
+  session à l'autre : `p3_time` graine 6 passe de 111–115 s à 124 s, `p3_time` graine 4 de 67–71 s à 75 s. Le PID,
+  lui, ne bouge pas.
 - Ce test ne porte que sur le tracé : mêmes blocs plats, même décor. Il ne dit rien d'autres surfaces, de
   routes en relief ou d'un autre rendu visuel.
