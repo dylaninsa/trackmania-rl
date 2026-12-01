@@ -1,0 +1,3 @@
+policy,seed,episode,return,steps,distance_m,progress,finished,finish_time_s
+pid,,1,334.0200022980571,2752,2340.2000000000003,1.0,True,137.6
+pid,,2,334.0199995022267,2711,2340.2000000000003,1.0,True,135.55
